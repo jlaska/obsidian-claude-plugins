@@ -24,6 +24,7 @@ Invoke `/daily-planner` at the start of your day to:
 - Link all meetings from the daily note
 - Generate a Meeting Preparation section with previous meeting summaries and suggested topics
 - List open incident.io incidents where you're Owner or Incident Commander and need to act
+- Prep the day's candidate interviews with the interview-prep skill (if installed)
 
 ## Workflow
 
@@ -318,6 +319,16 @@ For an `error` outcome, write only this in the section:
 - **Outcome `none`**: if `# 🚨 Incidents` exists, use `Edit` to remove everything from `# 🚨 Incidents` up to (but not including) the next `#` heading. Otherwise leave the note alone.
 - **Outcome `actions` or `error`, section missing**: use `Edit` to insert the section immediately **before** the `# 📅 Meetings` line (`old_string` `# 📅 Meetings`, `new_string` the section followed by `# 📅 Meetings`). This places it after Needs Attention when that exists.
 - **Outcome `actions` or `error`, section exists**: use `Edit` to replace everything from `# 🚨 Incidents` up to (but not including) the next `#` heading. There is no user content to preserve, because the section is regenerated on every run.
+
+### 8. Interview Prep
+
+Run this step only if the **interview-prep** skill is installed (a sibling `interview-prep/` directory next to this skill). List the day's interview meetings:
+
+```bash
+python3 "$SKILL_BASE/../interview-prep/interview_meetings.py" list --vault-root "$VAULT_ROOT" --date "<YYYY-MM-DD of the day being planned>"
+```
+
+For each interview with `prepped: null` whose start is still in the future, invoke the **interview-prep** skill with `--from-daily-planner "<path>"`. It runs interactively, and may ask one batch of clarifying questions per interview. Skip interviews where `prepped` is set: interview-prep owns re-runs, and a manual `/interview-prep` refreshes one. If there are no interviews, skip this step silently. Add one line per interview to the run report: prepped, already prepped (date), or failed (reason).
 
 ---
 

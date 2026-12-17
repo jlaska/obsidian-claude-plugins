@@ -24,7 +24,8 @@
         "./skills/obsidian-cli",
         "./skills/obsidian-vault-intelligence",
         "./skills/meeting-summarizer",
-        "./skills/people-research"
+        "./skills/people-research",
+        "./skills/interview-prep"
       ]
     }
   ]

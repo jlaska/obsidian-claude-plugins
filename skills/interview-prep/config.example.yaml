@@ -1,0 +1,13 @@
+# Copy to ~/.config/obsidian-productivity/interview-prep/config.yaml
+# (or set INTERVIEW_PREP_CONFIG to another path). Paths are relative to the vault root.
+# A missing file means these defaults.
+
+# Folder of Notion interview docs mirrored by sync_interview_docs.py
+docs_dir: INTERVIEWING/Notion
+
+# Your own interview guide: flow, standard questions, closing line (source of truth)
+guide: INTERVIEWING/Interview Guide.md
+
+# Matches the meeting title (file stem without "YYYY-MM-DD - ").
+# Must define (?P<candidate>...); (?P<role>...) and (?P<round>...) are optional.
+title_regex: '^Interview (?P<candidate>.+?) for (?P<role>.+?)(?: - (?P<round>[^-]+))?$'

@@ -51,6 +51,18 @@ Bootstraps an Obsidian vault with standard productivity conventions:
 - Ensuring vault has required conventions before using `/daily-planner`
 - Verifying vault structure
 
+### 4. `interview-prep`
+
+**User-invocable**: Yes (`/interview-prep <candidate or meeting>`, `/interview-prep scorecard <candidate>`)
+
+Prepares a candidate interview:
+- Writes a tailored interview plan and questions into the meeting note's Agenda
+- Draws on your own interview guide, Notion interview docs mirrored into the vault (with change detection), Ashby, and the candidate's People note
+- After the interview, drafts a scorecard from the Ashby notetaker transcript
+- `daily-planner` runs it for each of the day's interviews that hasn't been prepped yet
+
+Configure in `~/.config/obsidian-productivity/interview-prep/config.yaml` (see `skills/interview-prep/config.example.yaml`).
+
 ## Installation
 
 ### 1. Add Marketplace
